@@ -19,5 +19,6 @@ export const servers = {
   caddy: { version: '2.11.9', port: 80, stopped: 502, check: 'caddy validate --config /etc/caddy/Caddyfile' },
   traefik: { version: '3.8.3', port: 80, stopped: 502, passCodes: [401], lostHeaders: ['allow', 'retry-after'], apiJson: false },
   haproxy: { version: '3.4.10', port: 80, stopped: 503, check: 'haproxy -c -f /etc/haproxy/67-error.cfg -f /etc/haproxy/haproxy.cfg' },
+  express: { version: '5.3.0', port: 80, stopped: 502 },
   docker: { version: 'nginx 1.30.9', port: 80, stopped: 502, check: 'nginx -t', passCodes: [408], hugeHeader: 431 },
 };
