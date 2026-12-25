@@ -1,0 +1,11 @@
+services:
+  app:
+    extends: { file: ../app.yml, service: app }
+  server:
+    image: caddy:2.11.9-alpine
+    depends_on: [app]
+    ports: ["127.0.0.1::80"]
+    volumes:
+      - ../../../configs/caddy/Caddyfile.example:/etc/caddy/Caddyfile:ro
+      - ../../../configs/caddy/67-error.caddy:/etc/caddy/67-error.caddy:ro
+      - ../../../dist/_67:/usr/share/67-error/_67:ro

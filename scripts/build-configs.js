@@ -80,6 +80,57 @@ ProxyErrorOverride Off
 
 ${each((code) => `ErrorDocument ${code} /_67/pages/${code}.json`, APACHE_UNKNOWN)}
 `,
+  'caddy/67-error.caddy': `${NOTE}
+# Files are expected in /usr/share/67-error/_67/.
+
+# import 67-error /api      inside the site block, the argument is the path of your API
+(67-error) {
+	handle_errors {
+		root * /usr/share/67-error
+		method GET
+		header Cache-Control "no-store"
+		header X-Content-Type-Options "nosniff"
+
+		@api {
+			path {args[0]} {args[0]}/*
+			file /_67/pages/{err.status_code}.json
+		}
+		handle @api {
+			rewrite * /_67/pages/{err.status_code}.json
+			file_server
+		}
+		@page file /_67/pages/{err.status_code}.html
+		handle @page {
+			header Content-Security-Policy "${CSP}"
+			rewrite * /_67/pages/{err.status_code}.html
+			file_server
+		}
+		handle {
+			respond "{err.status_code} {err.status_text}"
+		}
+	}
+
+	handle /_67/pages/* {
+		error 404
+	}
+	handle /_67/* {
+		root * /usr/share/67-error
+		header Cache-Control "public, max-age=3600"
+		file_server
+	}
+}
+
+# import 67-error-intercept      inside reverse_proxy, also replaces the errors the application sends
+(67-error-intercept) {
+	@67-error status ${codes.join(' ')}
+	handle_response @67-error {
+		copy_response_headers {
+			include Allow Retry-After Www-Authenticate
+		}
+		error "application error" {rp.status_code}
+	}
+}
+`,
 };
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
