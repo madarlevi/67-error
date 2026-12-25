@@ -1,0 +1,11 @@
+services:
+  app:
+    extends: { file: ../app.yml, service: app }
+  server:
+    image: nginx:1.30.9-alpine
+    depends_on: [app]
+    ports: ["127.0.0.1::80"]
+    volumes:
+      - ../../../configs/nginx/example.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../../../configs/nginx:/etc/nginx/67-error:ro
+      - ../../../dist/_67:/usr/share/67-error/_67:ro

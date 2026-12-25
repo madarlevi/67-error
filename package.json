@@ -45,7 +45,9 @@
     "build:data": "node scripts/build-data.js",
     "generate": "node bin/67-error.js generate",
     "test": "node --test \"test/unit/*.test.js\"",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "test:servers": "node test/servers/run.js",
+    "build:configs": "node scripts/build-configs.js"
   },
   "dependencies": {
     "express-rate-limit": "^8.7.6"

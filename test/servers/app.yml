@@ -1,0 +1,8 @@
+services:
+  app:
+    image: node:24.24.0-alpine
+    command: node /app.js
+    volumes:
+      - ./app.js:/app.js:ro
+    ports:
+      - "127.0.0.1::3001"
