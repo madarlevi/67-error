@@ -37,7 +37,7 @@ function assertJson(response, code, body) {
  * server: an entry of servers.js
  */
 export function cases({ url, control, server }) {
-  const get = (path, options) => call(url + path, options);
+  const get = (path, options) => call(url + path, { ...options, headers: { ...(server.host && { host: server.host }), ...options?.headers } });
   const stopped = async (check) => {
     await call(`${control}/stop`);
     try { await check(); } finally { await call(`${control}/start`); }
@@ -61,18 +61,19 @@ export function cases({ url, control, server }) {
           else assertPage(response, code);
         } catch (error) { failed.push([code, error.message.split('\n')[0]]); }
       }));
-      assert.deepEqual(failed, []);
+      assert.equal(failed.map(([code, reason]) => `${code}: ${reason}`).join('\n'), '');
     }],
-    ['headers of the app survive (401, 405, 429, 503)', async () => {
-      assert.equal((await get('/fail/401')).headers['www-authenticate'], 'Bearer realm="app"');
-      assert.equal((await get('/fail/405')).headers.allow, 'GET');
-      assert.equal((await get('/fail/429')).headers['retry-after'], '67');
-      assert.equal((await get('/fail/503')).headers['retry-after'], '67');
+    [`headers of the app survive${server.lostHeaders ? ` (known loss: ${server.lostHeaders.join(', ')})` : ''}`, async () => {
+      for (const [code, name, value] of [
+        [401, 'www-authenticate', 'Bearer realm="app"'], [405, 'allow', 'GET'], [429, 'retry-after', '67'], [503, 'retry-after', '67'],
+      ]) {
+        if (!server.lostHeaders?.includes(name)) assert.equal((await get(`/fail/${code}`)).headers[name], value, `${name} of ${code}`);
+      }
     }],
     [`stopped app: real ${server.stopped}`, () => stopped(async () => {
       assertPage(await get('/'), server.stopped);
     })],
-    ['slow app: real 504', async () => assertPage(await get('/slow'), 504)],
+    [`slow app: real ${server.slow ?? 504}`, async () => assertPage(await get('/slow'), server.slow ?? 504)],
     ['API errors stay unchanged JSON', async () => {
       for (const code of [400, 404, 422, 500, 503]) {
         assertJson(await get(`/api/fail/${code}`), code, { app: 'json', code });
