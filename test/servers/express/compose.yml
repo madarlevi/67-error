@@ -1,0 +1,12 @@
+services:
+  app:
+    extends: { file: ../app.yml, service: app }
+  server:
+    build:
+      context: ../../..
+      dockerfile: test/servers/express/Dockerfile
+    depends_on: [app]
+    environment:
+      UPSTREAM: http://app:3000
+      PORT: "80"
+    ports: ["127.0.0.1::80"]
