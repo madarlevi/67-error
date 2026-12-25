@@ -11,7 +11,7 @@ Usage: 67-error generate [options]
   --home-url <url>     target of the button (default: /)
   --home-label <text>  label of the button (default: Vissza a főoldalra)
   --images <dir>       folder with 404/, 500/, common/ ... (default: built-in images)
-  --music <file>       your own audio file instead of the built-in tune
+  --music <file>       your own audio file instead of the built-in music
   --base <path>        public path of the assets (default: /_67/)
   --root-404           also write 404.html to the output root, for static hosting
   --help               show this text

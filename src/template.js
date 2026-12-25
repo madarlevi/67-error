@@ -50,6 +50,8 @@ export function renderPage({
 <link rel="stylesheet" href="${path}67.css">
 <link rel="stylesheet" href="${path}images.css">
 <script src="${path}67.js"></script>
+<script src="${path}fire.js" defer></script>
+<script src="${path}music.js" defer></script>
 </head>
 <body>
 <div class="sky" aria-hidden="true">${flying.join('')}</div>

@@ -4,7 +4,7 @@
 
 A szervered megfőtt. Adott egy 502-t, negatív az aurája, a látogató pedig egy 1996-os szürke szöveget néz. Ez most nagyon nem volt sigma.
 
-A **67-error** bármelyik weboldal unalmas hibaoldalait lecseréli egy ordító 67-re, egy véletlen elátkozott képre, egy robbanásra és egy zenére, amit senki sem kért. Az oldal komolytalan, a HTTP-státusz viszont valódi: a 404 továbbra is 404.
+A **67-error** bármelyik weboldal unalmas hibaoldalait lecseréli egy ordító 67-re, egy lángfalból előtörő véletlen elátkozott képre és egy hátborzongató zenére, amit senki sem kért. Az oldal komolytalan, a HTTP-státusz viszont valódi: a 404 továbbra is 404.
 
 ![A 404-es oldal: hatalmas 67 ERROR, egy galamb randizik egy üres ruhával, alatta az IT'S IMAGINARY LIKE UR GF szöveg](docs/screenshot.webp)
 
@@ -50,7 +50,7 @@ Az útmutatók angolul vannak.
 
 **Képek:** az `images/<kód>/` mappába kerülnek, például `images/404/`. A fájlnév mindegy, minden betöltéskor véletlenül választ egyet. Amelyik kódhoz nincs kép, az az `images/common/` mappából kap, és ha az is üres, egy nagy emoji jelenik meg. Saját mappát az `--images sajat-mappa` kapcsolóval adhatsz meg, ugyanilyen felépítéssel.
 
-**Gomb és zene:** `--home-url https://example.com --home-label "Vissza" --music sajat-zene.mp3`. A beépített dallamot a böngésző állítja elő, és az első kattintás után indul, mert a böngészők előtte letiltják. A jobb felső gombbal kapcsolható ki.
+**Gomb és zene:** `--home-url https://example.com --home-label "Vissza" --music sajat-zene.mp3`. A beépített zene saját szerzemény, a böngésző állítja elő, és minden hibakódnak külön sejtelmes dallama van. Az első kattintás után indul, mert a böngészők előtte letiltják. A jobb felső gombbal kapcsolható ki.
 
 Az összes kapcsolót a `node bin/67-error.js --help` írja ki.
 
