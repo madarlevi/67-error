@@ -1,9 +1,8 @@
-// The explosion: a ring of fire that bursts from the picture over the whole screen
-// and burns out. Drawn by a shader.
+// The explosion: a ring of fire that fills the picture and burns out. Drawn by a shader.
 (() => {
   'use strict';
   const SECONDS = 2.7;
-  const MAX_SIZE = 960; // longer side of the canvas, enough for fire and easy on slow machines
+  const MAX_SIZE = 640; // side of the canvas, enough for fire and easy on slow machines
 
   const VERTEX = 'attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }';
   const FRAGMENT = `
@@ -35,7 +34,7 @@ float threads(vec2 p) {
 }
 
 void main() {
-  // 1 is the far edge of the screen
+  // 1 is the far corner of the picture
   float reach = length(max(middle, size - middle));
   vec2 p = (gl_FragCoord.xy - middle) / reach;
   float r = length(p);
@@ -79,7 +78,7 @@ void main() {
   gl_FragColor = vec4(color * alpha, alpha);
 }`;
 
-  /** Returns `fire(x, y)`, or null when the browser has no WebGL and the CSS explosion has to do. */
+  /** Returns `fire(box)`, which burns inside that element, or null when the browser has no WebGL and the CSS explosion has to do. */
   function createFire() {
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl', { antialias: false, depth: false });
@@ -111,22 +110,22 @@ void main() {
     canvas.setAttribute('aria-hidden', 'true');
     let frame = 0;
 
-    return function fire(x, y) {
+    return function fire(box) {
       cancelAnimationFrame(frame);
       if (!uniforms) {
         const wait = parallel && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR);
-        if (wait || prepare()) frame = requestAnimationFrame(() => fire(x, y));
+        if (wait || prepare()) frame = requestAnimationFrame(() => fire(box));
         return;
       }
       const [size, middle, time, seed] = uniforms;
-      const scale = Math.min(1, MAX_SIZE / Math.max(innerWidth, innerHeight));
-      canvas.width = Math.max(1, Math.round(innerWidth * scale));
-      canvas.height = Math.max(1, Math.round(innerHeight * scale));
+      const side = Math.min(MAX_SIZE, Math.max(1, Math.round(box.clientWidth * devicePixelRatio)));
+      canvas.width = side;
+      canvas.height = side;
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(size, canvas.width, canvas.height);
-      gl.uniform2f(middle, x * scale, canvas.height - y * scale);
+      gl.uniform2f(middle, side / 2, side / 2);
       gl.uniform1f(seed, Math.random() * 50);
-      document.body.append(canvas);
+      box.append(canvas);
       let start;
       const draw = (now) => {
         start ??= now;

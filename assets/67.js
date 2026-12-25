@@ -3,6 +3,7 @@
   const root = document.documentElement;
   const count = Number(root.dataset.images) || 0;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const REPEAT = 6000; // milliseconds between two explosions, the same as in 67.css
   const pick = (max) => Math.floor(Math.random() * max);
   let variant = 1;
 
@@ -19,9 +20,10 @@
   addEventListener('DOMContentLoaded', () => {
     const pic = document.querySelector('.pic');
     const image = pic.querySelector('.img');
-    const sound = createSound();
     let fire;
+    let again;
     let lastBoom = -Infinity;
+    createSound();
 
     // Hide the emoji once the image really decodes; skip to the next one when it does not.
     function check(triesLeft, done = () => {}) {
@@ -40,16 +42,25 @@
       for (const part of [image, pic.querySelector('.blast')]) {
         part.getAnimations().forEach((animation) => { animation.currentTime = 0; animation.play(); });
       }
-      const { left, top, width, height } = pic.getBoundingClientRect();
-      fire?.(left + width / 2, top + height / 2);
-      sound.boom();
+      burn();
+    }
+    // Explodes again and again by itself. The CSS explosion repeats on its own.
+    function burn() {
+      if (!fire) return;
+      if (!document.hidden) fire(pic);
+      clearTimeout(again);
+      again = setTimeout(burn, REPEAT);
     }
 
-    // Starting WebGL can block a browser for half a second. So the picture loads first, or gets
-    // 1.5 seconds to do so, and the simpler CSS explosion waits until WebGL turns out to be missing.
+    // Starting WebGL can block a browser for half a second, so the page and the picture load first.
+    // The simpler CSS explosion stays hidden until WebGL turns out to be missing.
     let started = calm.matches || !window.E67?.createFire;
     function start() {
       if (started) return;
+      if (document.readyState !== 'complete') {
+        addEventListener('load', () => setTimeout(start, 50), { once: true });
+        return;
+      }
       started = true;
       fire = window.E67.createFire();
       if (!fire) root.classList.remove('webgl');
@@ -57,7 +68,6 @@
     }
     if (!started) root.classList.add('webgl');
     check(count, start);
-    setTimeout(start, 1500);
     pic.addEventListener('click', () => {
       if (count > 1) { root.classList.remove('has-image'); show(variant % count + 1); check(count); }
       boom();
@@ -66,7 +76,7 @@
 
   function createSound() {
     const KEY = '67-muted';
-    if (!root.dataset.music && !(window.AudioContext && window.E67?.createMusic)) return { boom: () => {} }; // no sound, no button
+    if (!root.dataset.music && !(window.AudioContext && window.E67?.createMusic)) return; // no sound, no button
     const button = document.createElement('button');
     const player = root.dataset.music ? filePlayer(root.dataset.music) : window.E67.createMusic(Number(document.querySelector('.code').textContent));
     let playing = false;
@@ -98,13 +108,13 @@
     button.addEventListener('click', toggle);
     set(false);
     document.body.append(button);
-    if (navigator.getAutoplayPolicy?.('mediaelement') === 'allowed' && !muted) set(true);
+    // Starts by itself where the browser allows it, otherwise with the first touch.
+    if (!muted) player.auto(() => { if (!muted && !playing) set(true); });
     addEventListener('pointerup', firstTouch);
     addEventListener('keydown', firstTouch);
     document.addEventListener('visibilitychange', () => {
       if (playing) { if (document.hidden) player.pause(); else player.play(); }
     });
-    return { boom: () => { if (playing) player.boom(); } };
   }
 
   function filePlayer(url) {
@@ -113,6 +123,10 @@
     audio.preload = 'none';
     audio.volume = 0.5;
     audio.src = url;
-    return { play: () => audio.play().catch(() => {}), pause: () => audio.pause(), boom: () => {} };
+    return {
+      auto: (started) => audio.play().then(started, () => {}),
+      play: () => audio.play().catch(() => {}),
+      pause: () => audio.pause(),
+    };
   }
 })();

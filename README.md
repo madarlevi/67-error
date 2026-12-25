@@ -4,7 +4,7 @@
 
 Your server is cooked. It gave a 502, it has negative aura, and the visitor is looking at grey text from 1996. Bro was not him.
 
-**67-error** replaces the boring error pages of any website with a screaming 67, a random cursed picture that bursts out of a wall of fire, and creepy music nobody asked for. The page is unserious, the HTTP status stays real: a 404 is still a 404.
+**67-error** replaces the boring error pages of any website with a screaming 67, a random cursed picture that keeps exploding, and creepy music nobody asked for. The page is unserious, the HTTP status stays real: a 404 is still a 404.
 
 ![The 404 page: a huge 67 ERROR, a pigeon on a date with an empty dress, and the text IT'S IMAGINARY LIKE UR GF](docs/screenshot.webp)
 
@@ -48,7 +48,7 @@ Every server runs in a container in front of an application that fails on purpos
 
 **Pictures:** put them into `images/<code>/`, for example `images/404/`. File names do not matter, one is picked at random on every load. Codes without pictures use `images/common/`, and when that is empty too, a big emoji. For your own folder use `--images my-folder` with the same layout.
 
-**Button and music:** `--home-url https://example.com --home-label "Back home" --music my-song.mp3`. The built-in music is original and made by the browser, every error code has its own eerie tune. It starts after the first click, because browsers block it before that. The button in the top right corner turns it off.
+**Button and music:** `--home-url https://example.com --home-label "Back home" --music my-song.mp3`. The built-in music is original and made by the browser, every error code has its own eerie tune. It starts by itself where the browser allows that, otherwise with the first click. The button in the top right corner turns it off.
 
 `node bin/67-error.js --help` lists everything.
 
