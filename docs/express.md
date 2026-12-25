@@ -47,7 +47,7 @@ Browsers get the page. Paths below `api`, and clients that ask for JSON, get `{ 
 | `api` | `'/api'` | Path, list of paths, or a function `(req) => boolean` |
 | `homeUrl`, `homeLabel` | `/`, `Vissza a főoldalra` | The button |
 | `images` | built-in pictures | Folder with `404/`, `common/` and so on, read once at start |
-| `music` | built-in tune | Path of your own audio file |
+| `music` | built-in, one tune per code | Path of your own audio file |
 | `rateLimit` | 100 requests per minute | Options of [express-rate-limit](https://express-rate-limit.mintlify.app/), or `false` |
 | `retryAfter` | `60` | Seconds for 429 and 503 |
 | `authenticate` | `Bearer` | `WWW-Authenticate` of a 401 |
