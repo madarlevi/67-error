@@ -1,0 +1,24 @@
+{
+  "name": "67-error",
+  "version": "0.1.0",
+  "description": "Brainrot HTTP error pages for any website and web server. The big number is always 67, the status code is always real.",
+  "license": "MIT",
+  "author": "madarlevi",
+  "repository": { "type": "git", "url": "git+https://github.com/madarlevi/67-error.git" },
+  "bugs": "https://github.com/madarlevi/67-error/issues",
+  "homepage": "https://madarlevi.github.io/67-error/",
+  "keywords": ["error-pages", "http-status-codes", "brainrot", "express-middleware", "nginx", "apache", "caddy", "traefik", "haproxy"],
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "67-error": "bin/67-error.js" },
+  "exports": {
+    "./generator": "./src/generator.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["assets", "bin", "configs", "data", "images", "src"],
+  "scripts": {
+    "build:data": "node scripts/build-data.js",
+    "generate": "node bin/67-error.js generate",
+    "test": "node --test \"test/unit/*.test.js\""
+  }
+}
