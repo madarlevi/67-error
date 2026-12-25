@@ -1,0 +1,30 @@
+# Dynamic configuration (file provider). The pages come from the 67-error container.
+http:
+  middlewares:
+    67-error:
+      errors:
+        # The codes that have a page. 401 is missing on purpose: Traefik drops the
+        # WWW-Authenticate header with the body, and logins would stop working.
+        status: ["400", "402-418", "421-426", "428-429", "431", "451", "500-508", "510-511"]
+        service: 67-error-pages
+        query: "/{status}.html"
+        # do not send cookies and tokens of the visitor to the page server
+        errorRequestHeaders: []
+
+  routers:
+    67-error-assets:
+      rule: "PathPrefix(`/_67/`)"
+      priority: 100000
+      service: 67-error-assets
+
+  services:
+    # bodies of the error pages, internal port
+    67-error-pages:
+      loadBalancer:
+        servers:
+          - url: "http://67-error:8067"
+    # css, js and images
+    67-error-assets:
+      loadBalancer:
+        servers:
+          - url: "http://67-error:80"

@@ -1,0 +1,24 @@
+# Your own routers: add the middleware to the site, leave it off the API.
+http:
+  routers:
+    app:
+      rule: "PathPrefix(`/`)"
+      middlewares: ["67-error"]
+      service: app
+    # The API keeps its own JSON errors.
+    api:
+      rule: "PathPrefix(`/api/`)"
+      service: app
+
+  services:
+    app:
+      loadBalancer:
+        serversTransport: app
+        servers:
+          - url: "http://app:3000"
+
+  serversTransports:
+    app:
+      forwardingTimeouts:
+        dialTimeout: 2s
+        responseHeaderTimeout: 2s
