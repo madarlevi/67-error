@@ -1,0 +1,16 @@
+services:
+  app:
+    extends: { file: ../app.yml, service: app }
+  67-error:
+    build: ../../..
+    image: 67-error:test
+  server:
+    image: traefik:v3.8.3
+    depends_on: [app, 67-error]
+    command:
+      - --entrypoints.web.address=:80
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --log.level=INFO
+    ports: ["127.0.0.1::80"]
+    volumes:
+      - ../../../configs/traefik:/etc/traefik/dynamic:ro

@@ -13,6 +13,7 @@ export const servers = {
     version: '2.4.72', port: 80, stopped: 503, slow: 502, check: 'httpd -t', passCodes: [418, 425], lostHeaders: ['allow', 'retry-after'],
   },
   caddy: { version: '2.11.9', port: 80, stopped: 502, check: 'caddy validate --config /etc/caddy/Caddyfile' },
+  traefik: { version: '3.8.3', port: 80, stopped: 502, passCodes: [401], lostHeaders: ['allow', 'retry-after'], apiJson: false },
   haproxy: { version: '3.4.10', port: 80, stopped: 503, check: 'haproxy -c -f /etc/haproxy/67-error.cfg -f /etc/haproxy/haproxy.cfg' },
   docker: { version: 'nginx 1.30.9', port: 80, stopped: 502, check: 'nginx -t', passCodes: [408], hugeHeader: 431 },
 };
