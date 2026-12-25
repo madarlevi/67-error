@@ -4,21 +4,61 @@
   "description": "Brainrot HTTP error pages for any website and web server. The big number is always 67, the status code is always real.",
   "license": "MIT",
   "author": "madarlevi",
-  "repository": { "type": "git", "url": "git+https://github.com/madarlevi/67-error.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/madarlevi/67-error.git"
+  },
   "bugs": "https://github.com/madarlevi/67-error/issues",
   "homepage": "https://madarlevi.github.io/67-error/",
-  "keywords": ["error-pages", "http-status-codes", "brainrot", "express-middleware", "nginx", "apache", "caddy", "traefik", "haproxy"],
+  "keywords": [
+    "error-pages",
+    "http-status-codes",
+    "brainrot",
+    "express-middleware",
+    "nginx",
+    "apache",
+    "caddy",
+    "traefik",
+    "haproxy"
+  ],
   "type": "module",
-  "engines": { "node": ">=22" },
-  "bin": { "67-error": "bin/67-error.js" },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "67-error": "bin/67-error.js"
+  },
   "exports": {
+    ".": "./src/index.js",
     "./generator": "./src/generator.js",
     "./package.json": "./package.json"
   },
-  "files": ["assets", "bin", "configs", "data", "images", "src"],
+  "files": [
+    "assets",
+    "bin",
+    "configs",
+    "data",
+    "images",
+    "src"
+  ],
   "scripts": {
     "build:data": "node scripts/build-data.js",
     "generate": "node bin/67-error.js generate",
     "test": "node --test \"test/unit/*.test.js\""
+  },
+  "dependencies": {
+    "express-rate-limit": "^8.7.6"
+  },
+  "peerDependencies": {
+    "express": "^4.18.0 || ^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "express": "5.3.0",
+    "express4": "npm:express@^4.21.0"
   }
 }
