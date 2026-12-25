@@ -43,25 +43,41 @@ test.describe('without motion', () => {
       await page.goto(layoutUrl(code));
       await page.locator('.pic').click();
       expect(await page.evaluate(() => document.getAnimations().length), String(code)).toBe(0);
-      await expect(page.locator('.bit')).toHaveCount(0);
+      await expect(page.locator('.fire')).toHaveCount(0);
     }
   });
 });
 
-test('animations run by default and the picture explodes', async ({ page }) => {
+test('animations run by default and the page explodes once', async ({ page }) => {
   await page.goto('/real/404');
-  await expect(page.locator('.bit').first()).toBeAttached();
   expect(await page.evaluate(() => document.getAnimations().length)).toBeGreaterThan(5);
+  // Headless browsers without a graphics card may have no WebGL, then the CSS explosion plays.
+  const webgl = await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl')));
+  if (webgl) {
+    await expect(page.locator('.fire')).toHaveCount(1);
+    await expect(page.locator('.blast')).toBeHidden();
+  } else {
+    expect(await page.locator('.blast').evaluate((node) => node.getAnimations().length)).toBe(1);
+  }
+  await expect(page.locator('.fire')).toHaveCount(0); // removed when it burnt out
 });
 
-test('at most two explosions per second', async ({ page }) => {
+test('at most one explosion per second', async ({ page }) => {
   await page.goto('/real/404');
-  await expect(page.locator('.bit')).toHaveCount(0);
-  const bits = await page.evaluate(() => {
+  await page.waitForTimeout(1100);
+  const flashes = await page.evaluate(() => {
+    let count = 0;
+    document.querySelector('.pic').getBoundingClientRect = () => { count += 1; return new DOMRect(0, 0, 10, 10); };
     for (let index = 0; index < 10; index += 1) document.querySelector('.pic').click();
-    return document.querySelectorAll('.bit').length;
+    return count;
   });
-  expect(bits).toBe(14);
+  expect(flashes).toBe(1);
+});
+
+test('the fire leaves the button clickable', async ({ page }) => {
+  await page.goto('/real/404');
+  await page.locator('.home').click({ force: true });
+  await expect(page).toHaveURL('/');
 });
 
 test('image: random one of the folder, a click shows the next', async ({ page }) => {
