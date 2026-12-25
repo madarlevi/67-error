@@ -1,7 +1,13 @@
-// port: container port of the server, stopped: what it answers when the app is down,
-// passCodes: codes whose page cannot be replaced, the app's own answer goes through,
-// hugeHeader: status for 60 kB of cookies, when the page can be replaced,
-// check: the server's own config validator, run inside the running container
+// port        container port of the server
+// stopped     what it answers when the app is down
+// slow        what it answers when the app is too slow (default 504)
+// check       the server's own config validator, run inside the running container
+// passCodes   codes whose page cannot be replaced, the app's own answer goes through
+// lostHeaders headers of the app that the server drops together with the body
+// hugeHeader  status for 60 kB of cookies, when that page can be replaced
+// apiJson     false when the server's own errors under /api/ are plain text
+
 export const servers = {
   nginx: { version: '1.30.9', port: 80, stopped: 502, check: 'nginx -t', passCodes: [408], hugeHeader: 431 },
+  docker: { version: 'nginx 1.30.9', port: 80, stopped: 502, check: 'nginx -t', passCodes: [408], hugeHeader: 431 },
 };

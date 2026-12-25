@@ -1,0 +1,11 @@
+services:
+  app:
+    extends: { file: ../app.yml, service: app }
+  server:
+    build: ../../..
+    image: 67-error:test
+    depends_on: [app]
+    environment:
+      UPSTREAM: http://app:3000
+      UPSTREAM_TIMEOUT: 2s
+    ports: ["127.0.0.1::80"]

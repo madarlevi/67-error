@@ -16,7 +16,7 @@ const unknown = names.filter((name) => !servers[name]);
 if (unknown.length) throw new Error(`Unknown server: ${unknown.join(', ')}. Known: ${Object.keys(servers).join(', ')}`);
 
 async function until(check, label) {
-  for (let left = 90; ; left -= 1) {
+  for (let left = 40; ; left -= 1) {
     try { return await check(); } catch (error) {
       if (!left) throw new Error(`${label} did not start: ${error.message}`);
       await sleep(1000);
@@ -37,11 +37,11 @@ async function testServer(name) {
   };
   try {
     await compose('up', '-d', '--build', '--quiet-pull');
-    await server.setup?.(address);
+    if (server.setup) await until(await server.setup(address), `${name} setup`);
     const url = await address('server', server.port);
     const control = await address('app', 3001);
     await until(async () => {
-      const { status } = await call(`${url}/`);
+      const { status } = await call(`${url}/`, { headers: server.host ? { host: server.host } : {} });
       if (status !== 200) throw new Error(`status ${status}`);
     }, name);
     if (server.check) await record(`config check: ${server.check}`, () => compose('exec', '-T', 'server', ...server.check.split(' ')));
