@@ -112,8 +112,9 @@
       source.start(time, Math.random());
       source.stop(time + length);
     }
-    function thump(time, volume, from = 70, length = 0.35) {
-      wave('sine', from, time, length, envelope(time, [[0.008, volume], [length, 0]], 0.1))
+    function thump(time, volume) {
+      const length = 0.35;
+      wave('sine', 70, time, length, envelope(time, [[0.008, volume], [length, 0]], 0.1))
         .frequency.exponentialRampToValueAtTime(32, time + length);
     }
     function vibrato(oscillator, time, length, cents) {
@@ -182,11 +183,6 @@
         }
         return length;
       },
-      boom(time) {
-        hiss(time, 2.6, 'lowpass', 4200, 60, envelope(time, [[0.012, 1.3], [0.25, 0.7], [2.6, 0]], 0.5));
-        hiss(time, 0.12, 'highpass', 900, 2500, envelope(time, [[0.003, 0.5], [0.12, 0]], 0.3));
-        thump(time, 1.4, 120, 1.3);
-      },
     };
   }
 
@@ -200,12 +196,20 @@
     function schedule() {
       while (nextTime < context.currentTime + 0.5) nextTime += band.bar(song, bar++, nextTime);
     }
+    function open() {
+      if (context) return;
+      context = new AudioContext();
+      band = createBand(context);
+    }
     return {
+      /** Calls back when the browser lets the sound run, maybe never. */
+      auto(started) {
+        open();
+        if (context.state === 'running') started();
+        context.addEventListener('statechange', () => { if (context.state === 'running') started(); });
+      },
       play() {
-        if (!context) {
-          context = new AudioContext();
-          band = createBand(context);
-        }
+        open();
         context.resume();
         nextTime = Math.max(nextTime, context.currentTime + 0.05);
         schedule();
@@ -213,7 +217,6 @@
         timer = setInterval(schedule, 150);
       },
       pause() { clearInterval(timer); context?.suspend(); },
-      boom() { band.boom(context.currentTime); },
     };
   }
 
