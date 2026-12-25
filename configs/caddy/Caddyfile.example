@@ -1,0 +1,23 @@
+import /etc/caddy/67-error.caddy
+
+:80 {
+	import 67-error /api
+
+	# The API keeps its own JSON errors.
+	handle /api/* {
+		reverse_proxy app:3000 {
+			transport http {
+				response_header_timeout 2s
+			}
+		}
+	}
+
+	handle {
+		reverse_proxy app:3000 {
+			import 67-error-intercept
+			transport http {
+				response_header_timeout 2s
+			}
+		}
+	}
+}
