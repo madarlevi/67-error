@@ -48,26 +48,29 @@ test.describe('without motion', () => {
   });
 });
 
-test('animations run by default and the page explodes once', async ({ page }) => {
+test('animations run by default and the picture explodes by itself, again and again', async ({ page }) => {
   await page.goto('/real/404');
   expect(await page.evaluate(() => document.getAnimations().length)).toBeGreaterThan(5);
   // Headless browsers without a graphics card may have no WebGL, then the CSS explosion plays.
   const webgl = await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl')));
   if (webgl) {
-    await expect(page.locator('.fire')).toHaveCount(1);
+    const fire = page.locator('.pic .fire');
+    await expect(fire).toHaveCount(1);
     await expect(page.locator('.blast')).toBeHidden();
+    expect(await fire.evaluate((node) => [node.offsetLeft, node.offsetTop, node.offsetWidth - node.parentNode.clientWidth, node.offsetHeight - node.parentNode.clientHeight])).toEqual([0, 0, 0, 0]);
+    await expect(fire).toHaveCount(0); // burnt out
+    await expect(fire).toHaveCount(1, { timeout: 7000 });
   } else {
     expect(await page.locator('.blast').evaluate((node) => node.getAnimations().length)).toBe(1);
   }
-  await expect(page.locator('.fire')).toHaveCount(0); // removed when it burnt out
 });
 
 test('at most one explosion per second', async ({ page }) => {
   await page.goto('/real/404');
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(2500); // the first explosion is over a second ago by then
   const flashes = await page.evaluate(() => {
     let count = 0;
-    document.querySelector('.pic').getBoundingClientRect = () => { count += 1; return new DOMRect(0, 0, 10, 10); };
+    document.querySelector('.img').getAnimations = () => { count += 1; return []; };
     for (let index = 0; index < 10; index += 1) document.querySelector('.pic').click();
     return count;
   });
@@ -156,4 +159,13 @@ test('music button turns the tune on and off and remembers it', async ({ page })
   await page.reload();
   await page.keyboard.press('a');
   await expect(button).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('music starts by itself when the browser allows it', async ({ page }) => {
+  await page.addInitScript(() => {
+    // Stands in for a browser that allows sound without a click.
+    if (window.AudioContext) Object.defineProperty(AudioContext.prototype, 'state', { get: () => 'running' });
+  });
+  await page.goto('/real/404');
+  if (await hasSound(page)) await expect(page.getByRole('button', { name: 'Music' })).toHaveAttribute('aria-pressed', 'true');
 });
