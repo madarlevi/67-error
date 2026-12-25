@@ -1,0 +1,242 @@
+[
+  {
+    "code": 400,
+    "name": "Bad Request",
+    "normal": "WHAT ARE U YAPPING ABOUT 🗣️💀",
+    "censored": "WHAT ARE U YAPPING ABOUT 🗣️💀"
+  },
+  {
+    "code": 401,
+    "name": "Unauthorized",
+    "normal": "WHO TF ARE U 🤨📸",
+    "censored": "WHO EVEN ARE U 🤨📸"
+  },
+  {
+    "code": 402,
+    "name": "Payment Required",
+    "normal": "ASK UR MOM FOR THE CARD 👩💳",
+    "censored": "ASK UR MOM FOR THE CARD 👩💳"
+  },
+  {
+    "code": 403,
+    "name": "Forbidden",
+    "normal": "U R CHOPPED AF 🚫🪓",
+    "censored": "U R CHOPPED FR 🚫🪓"
+  },
+  {
+    "code": 404,
+    "name": "Not Found",
+    "normal": "IT'S IMAGINARY LIKE UR GF 💔",
+    "censored": "IT'S IMAGINARY LIKE UR GF 💔"
+  },
+  {
+    "code": 405,
+    "name": "Method Not Allowed",
+    "normal": "PUSHING A PULL DOOR RN 🚪🤡",
+    "censored": "PUSHING A PULL DOOR RN 🚪🤡"
+  },
+  {
+    "code": 406,
+    "name": "Not Acceptable",
+    "normal": "TAKE IT OR LEAVE IT 🗿",
+    "censored": "TAKE IT OR LEAVE IT 🗿"
+  },
+  {
+    "code": 407,
+    "name": "Proxy Authentication Required",
+    "normal": "ASK THE MIDDLEMAN FIRST 🕴️",
+    "censored": "ASK THE MIDDLEMAN FIRST 🕴️"
+  },
+  {
+    "code": 408,
+    "name": "Request Timeout",
+    "normal": "BRO FELL ASLEEP MID SENTENCE 😴",
+    "censored": "BRO FELL ASLEEP MID SENTENCE 😴"
+  },
+  {
+    "code": 409,
+    "name": "Conflict",
+    "normal": "1V1 FOR IT 🥊",
+    "censored": "1V1 FOR IT 🥊"
+  },
+  {
+    "code": 410,
+    "name": "Gone",
+    "normal": "DELETED LIKE UR EX'S PICS 📸💔",
+    "censored": "DELETED LIKE UR EX'S PICS 📸💔"
+  },
+  {
+    "code": 411,
+    "name": "Length Required",
+    "normal": "SIZE MATTERS HERE BRO 📐💀",
+    "censored": "U FORGOT TO MEASURE BRO 📐💀"
+  },
+  {
+    "code": 412,
+    "name": "Precondition Failed",
+    "normal": "PLOT CHANGED WHILE U SLEPT 🎬",
+    "censored": "PLOT CHANGED WHILE U SLEPT 🎬"
+  },
+  {
+    "code": 413,
+    "name": "Content Too Large",
+    "normal": "AIN'T NO WAY THAT FITS 😳",
+    "censored": "AIN'T NO WAY THAT FITS 😳"
+  },
+  {
+    "code": 414,
+    "name": "URI Too Long",
+    "normal": "AIN'T READING ALL THAT 📖💀",
+    "censored": "AIN'T READING ALL THAT 📖💀"
+  },
+  {
+    "code": 415,
+    "name": "Unsupported Media Type",
+    "normal": "BRO SENT A FAX 📠😭",
+    "censored": "BRO SENT A FAX 📠😭"
+  },
+  {
+    "code": 416,
+    "name": "Range Not Satisfiable",
+    "normal": "THE MOVIE ENDED BRO GO HOME 🎬",
+    "censored": "THE MOVIE ENDED BRO GO HOME 🎬"
+  },
+  {
+    "code": 417,
+    "name": "Expectation Failed",
+    "normal": "EXPECTATION VS REALITY 💀",
+    "censored": "EXPECTATION VS REALITY 💀"
+  },
+  {
+    "code": 418,
+    "name": "I'm a Teapot",
+    "normal": "BRO ASKED A TEAPOT FOR COFFEE 🫖😭",
+    "censored": "BRO ASKED A TEAPOT FOR COFFEE 🫖😭"
+  },
+  {
+    "code": 421,
+    "name": "Misdirected Request",
+    "normal": "NO WOPPER IN MCDONALDS 🍔",
+    "censored": "NO WOPPER IN MCDONALDS 🍔"
+  },
+  {
+    "code": 422,
+    "name": "Unprocessable Content",
+    "normal": "PERFECT SPELLING ZERO SENSE 🧠🚫",
+    "censored": "PERFECT SPELLING ZERO SENSE 🧠🚫"
+  },
+  {
+    "code": 423,
+    "name": "Locked",
+    "normal": "OCCUPIED. KNOCK FIRST 🚽💀",
+    "censored": "OCCUPIED. KNOCK FIRST 🚽💀"
+  },
+  {
+    "code": 424,
+    "name": "Failed Dependency",
+    "normal": "GROUP PROJECT MOMENT 📚😭",
+    "censored": "GROUP PROJECT MOMENT 📚😭"
+  },
+  {
+    "code": 425,
+    "name": "Too Early",
+    "normal": "THE SUN AIN'T EVEN UP 🌅😭",
+    "censored": "THE SUN AIN'T EVEN UP 🌅😭"
+  },
+  {
+    "code": 426,
+    "name": "Upgrade Required",
+    "normal": "BRO STILL ON WINDOWS XP 🪟😭",
+    "censored": "BRO STILL ON WINDOWS XP 🪟😭"
+  },
+  {
+    "code": 428,
+    "name": "Precondition Required",
+    "normal": "U SKIPPED THE TUTORIAL 🎮💀",
+    "censored": "U SKIPPED THE TUTORIAL 🎮💀"
+  },
+  {
+    "code": 429,
+    "name": "Too Many Requests",
+    "normal": "SAY LESS BRO 🤫",
+    "censored": "SAY LESS BRO 🤫"
+  },
+  {
+    "code": 431,
+    "name": "Request Header Fields Too Large",
+    "normal": "TOO MANY COOKIES FATTY 🍪💀",
+    "censored": "TOO MANY COOKIES BRO 🍪💀"
+  },
+  {
+    "code": 451,
+    "name": "Unavailable For Legal Reasons",
+    "normal": "THAT'S ILLEGAL LIL BRO 🚨",
+    "censored": "THAT'S ILLEGAL LIL BRO 🚨"
+  },
+  {
+    "code": 500,
+    "name": "Internal Server Error",
+    "normal": "SERVER HAD A STROKE 🧠💥",
+    "censored": "SERVER FORGOT HOW TO SERVER 🧠💥"
+  },
+  {
+    "code": 501,
+    "name": "Not Implemented",
+    "normal": "BUY THE DLC FOR THAT 🎮💸",
+    "censored": "BUY THE DLC FOR THAT 🎮💸"
+  },
+  {
+    "code": 502,
+    "name": "Bad Gateway",
+    "normal": "WHERE THE FUCK R U GOING? 💀",
+    "censored": "WHERE THE FRICK R U GOING? 💀"
+  },
+  {
+    "code": 503,
+    "name": "Service Unavailable",
+    "normal": "NOT TODAY LIL BRO ✋😭",
+    "censored": "NOT TODAY LIL BRO ✋😭"
+  },
+  {
+    "code": 504,
+    "name": "Gateway Timeout",
+    "normal": "LEFT ON READ FR 📱🥀",
+    "censored": "LEFT ON READ FR 📱🥀"
+  },
+  {
+    "code": 505,
+    "name": "HTTP Version Not Supported",
+    "normal": "WHAT YEAR IS IT BRO 📅💀",
+    "censored": "WHAT YEAR IS IT BRO 📅💀"
+  },
+  {
+    "code": 506,
+    "name": "Variant Also Negotiates",
+    "normal": "ARGUING WITH MYSELF RN 🪞💀",
+    "censored": "ARGUING WITH MYSELF RN 🪞💀"
+  },
+  {
+    "code": 507,
+    "name": "Insufficient Storage",
+    "normal": "I'M STUFFED BRO 🍔🤢",
+    "censored": "I'M STUFFED BRO 🍔🤢"
+  },
+  {
+    "code": 508,
+    "name": "Loop Detected",
+    "normal": "HAMSTER WHEEL SIMULATOR 🐹😭",
+    "censored": "HAMSTER WHEEL SIMULATOR 🐹😭"
+  },
+  {
+    "code": 510,
+    "name": "Not Extended",
+    "normal": "U NEED A LONGER ONE 📏💀",
+    "censored": "MISSING THE EXPANSION PACK 📦💀"
+  },
+  {
+    "code": 511,
+    "name": "Network Authentication Required",
+    "normal": "ACCEPT THE 90 PAGE TERMS 📜💀",
+    "censored": "ACCEPT THE 90 PAGE TERMS 📜💀"
+  }
+]
