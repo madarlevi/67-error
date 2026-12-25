@@ -21,7 +21,7 @@
     const image = pic.querySelector('.img');
     const emoji = pic.querySelector('.emoji').textContent;
     const sound = createSound();
-    let lastBoom = 0;
+    let lastBoom = -Infinity;
 
     // Hide the emoji once the image really decodes; skip to the next one when it does not.
     function check(triesLeft) {
@@ -65,6 +65,7 @@
 
   function createSound() {
     const KEY = '67-muted';
+    if (!root.dataset.music && !window.AudioContext) return { boom: () => {} }; // no sound, no button
     const button = document.createElement('button');
     const player = root.dataset.music ? filePlayer(root.dataset.music) : synthPlayer();
     let playing = false;
