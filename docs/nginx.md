@@ -13,7 +13,6 @@ sudo cp -a /etc/nginx "/etc/nginx.backup-$(date +%F)"
 ```sh
 git clone https://github.com/madarlevi/67-error.git
 cd 67-error
-npm ci --omit=dev
 node bin/67-error.js generate --out dist --mode censored
 sudo mkdir -p /usr/share/67-error /etc/nginx/67-error
 sudo cp -r dist/_67 /usr/share/67-error/
