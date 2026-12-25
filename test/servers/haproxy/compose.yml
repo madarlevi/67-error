@@ -1,0 +1,16 @@
+services:
+  app:
+    extends: { file: ../app.yml, service: app }
+  67-error:
+    build: ../../..
+    image: 67-error:test
+  server:
+    image: haproxy:3.4.10-alpine
+    depends_on: [app, 67-error]
+    user: root
+    command: haproxy -W -db -f /etc/haproxy/67-error.cfg -f /etc/haproxy/haproxy.cfg
+    ports: ["127.0.0.1::80"]
+    volumes:
+      - ../../../configs/haproxy/67-error.cfg:/etc/haproxy/67-error.cfg:ro
+      - ../../../configs/haproxy/haproxy.example.cfg:/etc/haproxy/haproxy.cfg:ro
+      - ../../../dist/_67:/usr/share/67-error/_67:ro
