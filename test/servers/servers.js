@@ -9,5 +9,8 @@
 
 export const servers = {
   nginx: { version: '1.30.9', port: 80, stopped: 502, check: 'nginx -t', passCodes: [408], hugeHeader: 431 },
+  apache: {
+    version: '2.4.72', port: 80, stopped: 503, slow: 502, check: 'httpd -t', passCodes: [418, 425], lostHeaders: ['allow', 'retry-after'],
+  },
   docker: { version: 'nginx 1.30.9', port: 80, stopped: 502, check: 'nginx -t', passCodes: [408], hugeHeader: 431 },
 };
